@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<style>
+h1 {
+	font-size:70px;
+	text-shadow: 3px 2px blue;
+}
+h2 {
+	font-size:200px;
+	text-shadow: 3px 2px red;
+}
+</style>
+<script>
+function startTime() {
+  var today = new Date();
+  var h = today.getHours();
+  var m = today.getMinutes();
+  var s = today.getSeconds();
+  m = checkTime(m);
+  s = checkTime(s);
+  document.getElementById('txt').innerHTML =
+  h + ":" + m + ":" + s;
+  var t = setTimeout(startTime, 500);
+}
+function checkTime(i) {
+  if (i < 10) {i = "0" + i};  // add zero in front of numbers < 10
+  return i;
+}
+</script>
+</head>
+<center>
+<h1>ເວລາປັດຈຸບັນ</h1><h2>
+<body onload="startTime()">
+<div id="txt"></div>
+</body></h2></center>
+</html>
